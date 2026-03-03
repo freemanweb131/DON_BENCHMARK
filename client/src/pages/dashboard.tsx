@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useLocation } from "wouter";
 import {
   MapPin,
@@ -21,8 +22,14 @@ import { accounts, formatCurrency } from "@/lib/accounts";
 export default function Dashboard() {
   const [, setLocation] = useLocation();
 
+  const [activeCard, setActiveCard] = useState(0);
+
   const handleLogout = () => {
     setLocation("/");
+  };
+
+  const cycleCard = () => {
+    setActiveCard((prev) => (prev + 1) % 3);
   };
 
   const checking = accounts.find((a) => a.id === "checking")!;
@@ -258,51 +265,73 @@ export default function Dashboard() {
           {/* Right Column - Cards & Settings */}
           <div className="col-span-4 space-y-4">
             {/* Bank Cards Stack */}
-            <div className="relative h-[220px]" data-testid="section-cards">
-              <div className="absolute top-0 left-0 w-[260px] h-[160px] rounded-xl bg-gradient-to-br from-[#c8102e] to-[#8b0a1e] shadow-lg p-5 z-30" data-testid="card-debit-red">
-                <div className="flex items-start justify-between gap-1 mb-8">
-                  <div>
-                    <p className="text-white/70 text-[10px] uppercase tracking-widest">Benchmark Bank</p>
+            <div className="relative h-[220px] cursor-pointer" onClick={cycleCard} data-testid="section-cards">
+              {[
+                {
+                  id: "red",
+                  testId: "card-debit-red",
+                  gradient: "from-[#c8102e] to-[#8b0a1e]",
+                  number: "4582",
+                  label: "DEBIT",
+                  logoColors: ["bg-[#eb001b]", "bg-[#f79e1b]"],
+                  logoSize: "w-6 h-6",
+                  logoOverlap: "-ml-3",
+                },
+                {
+                  id: "dark",
+                  testId: "card-debit-dark",
+                  gradient: "from-[#2a2a2a] to-[#111]",
+                  number: "7291",
+                  label: "CREDIT",
+                  logoColors: ["bg-blue-500", "bg-blue-300"],
+                  logoSize: "w-5 h-5",
+                  logoOverlap: "-ml-2.5",
+                },
+                {
+                  id: "blue",
+                  testId: "card-debit-blue",
+                  gradient: "from-[#1565c0] to-[#0d47a1]",
+                  number: "3018",
+                  label: "VISA",
+                  logoColors: ["bg-yellow-400", "bg-yellow-200"],
+                  logoSize: "w-5 h-5",
+                  logoOverlap: "-ml-2.5",
+                },
+              ].map((card, index) => {
+                const position = (index - activeCard + 3) % 3;
+                const zIndex = position === 0 ? 30 : position === 1 ? 20 : 10;
+                const topOffset = position === 0 ? 0 : position === 1 ? 16 : 32;
+                const leftOffset = position === 0 ? 0 : position === 1 ? 40 : 80;
+                const scale = position === 0 ? 1 : position === 1 ? 0.97 : 0.94;
+
+                return (
+                  <div
+                    key={card.id}
+                    className={`absolute w-[260px] h-[160px] rounded-xl bg-gradient-to-br ${card.gradient} shadow-lg p-5 transition-all duration-500 ease-in-out`}
+                    style={{
+                      zIndex,
+                      top: `${topOffset}px`,
+                      left: `${leftOffset}px`,
+                      transform: `scale(${scale})`,
+                      opacity: position === 0 ? 1 : position === 1 ? 0.85 : 0.7,
+                    }}
+                    data-testid={card.testId}
+                  >
+                    <div className="flex items-start justify-between gap-1 mb-8">
+                      <p className={`${position === 0 ? "text-white/70" : "text-white/50"} text-[10px] uppercase tracking-widest`}>Benchmark Bank</p>
+                      <div className="flex items-center gap-1">
+                        <div className={`${card.logoSize} rounded-full ${card.logoColors[0]} ${position === 0 ? "opacity-80" : "opacity-70"}`} />
+                        <div className={`${card.logoSize} rounded-full ${card.logoColors[1]} ${position === 0 ? "opacity-80" : "opacity-70"} ${card.logoOverlap}`} />
+                      </div>
+                    </div>
+                    <div className={`${position === 0 ? "text-white/80" : "text-white/60"} text-xs tracking-[0.25em] mb-3 font-mono`}>XXXX XXXX XXXX {card.number}</div>
+                    <div className="flex items-end justify-between gap-1">
+                      <p className={`${position === 0 ? "text-white" : "text-white/80"} text-xs font-medium`}>JUSTIN THEOBALD</p>
+                      <p className={`${position === 0 ? "text-white/60" : "text-white/40"} text-[10px]`}>{card.label}</p>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <div className="w-6 h-6 rounded-full bg-[#eb001b] opacity-80" />
-                    <div className="w-6 h-6 rounded-full bg-[#f79e1b] opacity-80 -ml-3" />
-                  </div>
-                </div>
-                <div className="text-white/80 text-xs tracking-[0.25em] mb-3 font-mono">XXXX XXXX XXXX 4582</div>
-                <div className="flex items-end justify-between gap-1">
-                  <p className="text-white text-xs font-medium">JUSTIN THEOBALD</p>
-                  <p className="text-white/60 text-[10px]">DEBIT</p>
-                </div>
-              </div>
-              <div className="absolute top-4 left-[40px] w-[260px] h-[160px] rounded-xl bg-gradient-to-br from-[#2a2a2a] to-[#111] shadow-lg p-5 z-20" data-testid="card-debit-dark">
-                <div className="flex items-start justify-between gap-1 mb-8">
-                  <p className="text-white/50 text-[10px] uppercase tracking-widest">Benchmark Bank</p>
-                  <div className="flex items-center gap-1">
-                    <div className="w-5 h-5 rounded-full bg-blue-500 opacity-70" />
-                    <div className="w-5 h-5 rounded-full bg-blue-300 opacity-70 -ml-2.5" />
-                  </div>
-                </div>
-                <div className="text-white/60 text-xs tracking-[0.25em] mb-3 font-mono">XXXX XXXX XXXX 7291</div>
-                <div className="flex items-end justify-between gap-1">
-                  <p className="text-white/80 text-xs font-medium">JUSTIN THEOBALD</p>
-                  <p className="text-white/40 text-[10px]">CREDIT</p>
-                </div>
-              </div>
-              <div className="absolute top-8 left-[80px] w-[260px] h-[160px] rounded-xl bg-gradient-to-br from-[#1565c0] to-[#0d47a1] shadow-lg p-5 z-10" data-testid="card-debit-blue">
-                <div className="flex items-start justify-between gap-1 mb-8">
-                  <p className="text-white/50 text-[10px] uppercase tracking-widest">Benchmark Bank</p>
-                  <div className="flex items-center gap-1">
-                    <div className="w-5 h-5 rounded-full bg-yellow-400 opacity-70" />
-                    <div className="w-5 h-5 rounded-full bg-yellow-200 opacity-70 -ml-2.5" />
-                  </div>
-                </div>
-                <div className="text-white/60 text-xs tracking-[0.25em] mb-3 font-mono">XXXX XXXX XXXX 3018</div>
-                <div className="flex items-end justify-between gap-1">
-                  <p className="text-white/80 text-xs font-medium">JUSTIN THEOBALD</p>
-                  <p className="text-white/40 text-[10px]">VISA</p>
-                </div>
-              </div>
+                );
+              })}
             </div>
 
             {/* Settings */}
