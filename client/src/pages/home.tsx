@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { Building2, FileText, Award, Car, Search, ChevronDown, Phone } from "lucide-react";
 import heroImage from "@assets/ty57_1772505946134.png";
 
@@ -6,6 +7,7 @@ export default function Home() {
   const [showPassword, setShowPassword] = useState(false);
   const [loginId, setLoginId] = useState("");
   const [password, setPassword] = useState("");
+  const [, setLocation] = useLocation();
 
   return (
     <div className="min-h-screen bg-white" data-testid="page-home">
@@ -116,7 +118,7 @@ export default function Home() {
               ONLINE BANKING LOGIN
             </h3>
 
-            <form onSubmit={(e) => e.preventDefault()} className="space-y-4" aria-label="Online banking login">
+            <form onSubmit={(e) => { e.preventDefault(); setLocation("/dashboard"); }} className="space-y-4" aria-label="Online banking login">
               <div>
                 <label htmlFor="login-id" className="sr-only">Login ID</label>
                 <div className="border border-gray-300 rounded">
