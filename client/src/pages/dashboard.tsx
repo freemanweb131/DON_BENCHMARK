@@ -39,7 +39,7 @@ export default function Dashboard() {
   const totalBalance = checking.balance + business.balance + savings.balance;
 
   return (
-    <div className="min-h-screen bg-[#f0f0f0]" data-testid="page-dashboard">
+    <div className="min-h-screen bg-gradient-to-br from-[#f5f5f7] to-[#eaeaef]" data-testid="page-dashboard">
       {/* Dashboard Top Bar */}
       <div className="bg-[#1a1a1a] text-white">
         <div className="max-w-[1400px] mx-auto flex items-center justify-between gap-1 px-6 py-3">
@@ -200,46 +200,46 @@ export default function Dashboard() {
             </div>
 
             {/* Quick Actions */}
-            <div className="grid grid-cols-4 gap-4 mt-2">
-              <div className="bg-[#1a1a1a] rounded-md p-5 flex flex-col items-center justify-center gap-3 cursor-pointer" data-testid="action-transfer">
-                <div className="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center">
+            <div className="grid grid-cols-4 gap-3 mt-2">
+              <div className="bg-[#1a1a2e] rounded-xl p-5 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all duration-200 hover:bg-[#252540] hover:shadow-lg hover:-translate-y-0.5" data-testid="action-transfer">
+                <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
                   <ArrowRightLeft className="w-6 h-6 text-white" />
                 </div>
-                <span className="text-white text-sm font-medium">Transfer</span>
+                <span className="text-white text-xs font-semibold tracking-wide">Transfer</span>
               </div>
-              <div className="bg-[#1a1a1a] rounded-md p-5 flex flex-col items-center justify-center gap-3 cursor-pointer" data-testid="action-cards">
-                <div className="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center">
+              <div className="bg-[#1a1a2e] rounded-xl p-5 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all duration-200 hover:bg-[#252540] hover:shadow-lg hover:-translate-y-0.5" data-testid="action-cards">
+                <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
                   <CreditCard className="w-6 h-6 text-white" />
                 </div>
-                <span className="text-white text-sm font-medium">Cards</span>
+                <span className="text-white text-xs font-semibold tracking-wide">Cards</span>
               </div>
-              <div className="bg-white rounded-md border border-gray-200 p-5 flex flex-col items-center justify-center gap-3 cursor-pointer" data-testid="action-deposit">
-                <div className="w-12 h-12 rounded-lg bg-[#c8102e]/10 flex items-center justify-center">
+              <div className="bg-white rounded-xl border border-gray-100 p-5 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all duration-200 hover:shadow-lg hover:border-gray-200 hover:-translate-y-0.5" data-testid="action-deposit">
+                <div className="w-12 h-12 rounded-xl bg-[#c8102e]/8 flex items-center justify-center">
                   <Smartphone className="w-6 h-6 text-[#c8102e]" />
                 </div>
-                <span className="text-gray-800 text-sm font-medium">Deposit</span>
+                <span className="text-gray-700 text-xs font-semibold tracking-wide">Deposit</span>
               </div>
-              <div className="bg-white rounded-md border border-gray-200 p-5 flex flex-col items-center justify-center gap-3 cursor-pointer" data-testid="action-chat">
-                <div className="w-12 h-12 rounded-lg bg-[#c8102e]/10 flex items-center justify-center">
+              <div className="bg-white rounded-xl border border-gray-100 p-5 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all duration-200 hover:shadow-lg hover:border-gray-200 hover:-translate-y-0.5" data-testid="action-chat">
+                <div className="w-12 h-12 rounded-xl bg-[#c8102e]/8 flex items-center justify-center">
                   <MessageCircle className="w-6 h-6 text-[#c8102e]" />
                 </div>
-                <span className="text-gray-800 text-sm font-medium">24/7 Chat</span>
+                <span className="text-gray-700 text-xs font-semibold tracking-wide">24/7 Chat</span>
               </div>
             </div>
 
             {/* Recent Transactions */}
-            <div className="bg-white rounded-md shadow-sm border border-gray-200 mt-2" data-testid="section-transactions">
-              <div className="p-5 border-b border-gray-100">
+            <div className="bg-white rounded-lg border border-gray-100 mt-2" data-testid="section-transactions">
+              <div className="px-6 py-4 border-b border-gray-50">
                 <div className="flex items-center justify-between gap-1">
                   <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider">Recent Transactions</h3>
-                  <a href="#" onClick={(e) => { e.preventDefault(); setLocation("/account/checking"); }} className="text-[#c8102e] text-sm font-medium flex items-center gap-1" data-testid="link-view-all">
-                    View All <ChevronRight className="w-4 h-4" />
+                  <a href="#" onClick={(e) => { e.preventDefault(); setLocation("/account/checking"); }} className="text-[#c8102e] text-xs font-semibold flex items-center gap-1 hover:underline" data-testid="link-view-all">
+                    View All <ChevronRight className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </div>
-              <div className="divide-y divide-gray-50">
+              <div className="divide-y divide-gray-50/80">
                 {checking.transactions.slice(0, 5).map((t) => (
-                  <div key={t.id} className="px-5 py-4 flex items-center justify-between gap-2" data-testid={`transaction-${t.id}`}>
+                  <div key={t.id} className="px-6 py-3.5 flex items-center justify-between gap-2 transition-colors hover:bg-gray-50/50" data-testid={`transaction-${t.id}`}>
                     <div className="flex items-center gap-3">
                       <div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 ${t.type === "credit" ? "bg-green-50" : "bg-red-50"}`}>
                         {t.type === "credit" ? (
@@ -250,10 +250,10 @@ export default function Dashboard() {
                       </div>
                       <div>
                         <p className="text-sm font-medium text-gray-800">{t.description}</p>
-                        <p className="text-xs text-gray-400">{new Date(t.date + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</p>
+                        <p className="text-[11px] text-gray-400 mt-0.5">{new Date(t.date + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</p>
                       </div>
                     </div>
-                    <span className={`text-sm font-semibold ${t.type === "credit" ? "text-green-600" : "text-red-500"}`}>
+                    <span className={`text-sm font-bold tabular-nums ${t.type === "credit" ? "text-green-600" : "text-red-500"}`}>
                       {t.type === "credit" ? "+" : "-"}{formatCurrency(t.amount)}
                     </span>
                   </div>
@@ -335,55 +335,55 @@ export default function Dashboard() {
             </div>
 
             {/* Settings */}
-            <div className="bg-white rounded-md shadow-sm border border-gray-200" data-testid="section-settings">
-              <div className="p-4 border-b border-gray-100">
+            <div className="bg-white rounded-lg border border-gray-100" data-testid="section-settings">
+              <div className="px-5 py-4 border-b border-gray-50">
                 <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider flex items-center gap-2">
                   <Settings className="w-4 h-4 text-gray-400" />
                   Settings
                 </h3>
               </div>
-              <div className="divide-y divide-gray-50">
-                <a href="#" className="px-4 py-3 flex items-center justify-between gap-1" data-testid="link-manage-alerts">
+              <div className="divide-y divide-gray-50/80">
+                <a href="#" className="px-5 py-3.5 flex items-center justify-between gap-1 transition-colors hover:bg-gray-50/50" data-testid="link-manage-alerts">
                   <span className="text-sm text-gray-600">Manage Alerts</span>
-                  <ChevronRight className="w-4 h-4 text-gray-400" />
+                  <ChevronRight className="w-4 h-4 text-gray-300" />
                 </a>
-                <a href="#" className="px-4 py-3 flex items-center justify-between gap-1" data-testid="link-statements">
+                <a href="#" className="px-5 py-3.5 flex items-center justify-between gap-1 transition-colors hover:bg-gray-50/50" data-testid="link-statements">
                   <span className="text-sm text-gray-600">Statements & Documents</span>
-                  <ChevronRight className="w-4 h-4 text-gray-400" />
+                  <ChevronRight className="w-4 h-4 text-gray-300" />
                 </a>
-                <a href="#" className="px-4 py-3 flex items-center justify-between gap-1" data-testid="link-security">
+                <a href="#" className="px-5 py-3.5 flex items-center justify-between gap-1 transition-colors hover:bg-gray-50/50" data-testid="link-security">
                   <span className="text-sm text-gray-600">Security Settings</span>
-                  <ChevronRight className="w-4 h-4 text-gray-400" />
+                  <ChevronRight className="w-4 h-4 text-gray-300" />
                 </a>
-                <a href="#" className="px-4 py-3 flex items-center justify-between gap-1" data-testid="link-beneficiaries">
+                <a href="#" className="px-5 py-3.5 flex items-center justify-between gap-1 transition-colors hover:bg-gray-50/50" data-testid="link-beneficiaries">
                   <span className="text-sm text-gray-600">Manage Beneficiaries</span>
-                  <ChevronRight className="w-4 h-4 text-gray-400" />
+                  <ChevronRight className="w-4 h-4 text-gray-300" />
                 </a>
               </div>
             </div>
 
             {/* Account Summary */}
-            <div className="bg-white rounded-md shadow-sm border border-gray-200" data-testid="section-summary">
-              <div className="p-4 border-b border-gray-100">
+            <div className="bg-white rounded-lg border border-gray-100" data-testid="section-summary">
+              <div className="px-5 py-4 border-b border-gray-50">
                 <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider">Account Summary</h3>
               </div>
-              <div className="p-4 space-y-3">
+              <div className="px-5 py-4 space-y-3">
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-sm text-gray-500">Total Balance</span>
-                  <span className="text-sm font-bold text-gray-900" data-testid="text-total-balance">{formatCurrency(totalBalance)}</span>
+                  <span className="text-sm font-bold text-gray-900 tabular-nums" data-testid="text-total-balance">{formatCurrency(totalBalance)}</span>
                 </div>
                 <div className="w-full h-px bg-gray-100" />
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-sm text-gray-500">Checking</span>
-                  <span className="text-sm font-medium text-gray-700">{formatCurrency(checking.balance)}</span>
+                  <span className="text-sm font-medium text-gray-700 tabular-nums">{formatCurrency(checking.balance)}</span>
                 </div>
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-sm text-gray-500">Business</span>
-                  <span className="text-sm font-medium text-gray-700">{formatCurrency(business.balance)}</span>
+                  <span className="text-sm font-medium text-gray-700 tabular-nums">{formatCurrency(business.balance)}</span>
                 </div>
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-sm text-gray-500">Savings</span>
-                  <span className="text-sm font-medium text-gray-700">{formatCurrency(savings.balance)}</span>
+                  <span className="text-sm font-medium text-gray-700 tabular-nums">{formatCurrency(savings.balance)}</span>
                 </div>
               </div>
             </div>
