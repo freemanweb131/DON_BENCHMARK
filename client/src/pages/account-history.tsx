@@ -1,3 +1,4 @@
+import { useState, useMemo } from "react";
 import { useLocation, useParams } from "wouter";
 import {
   MapPin,
@@ -6,16 +7,26 @@ import {
   User,
   LogOut,
   ArrowLeft,
+  ArrowUpRight,
+  ArrowDownLeft,
+  Search,
+  ChevronRight,
+  ChevronLeft,
   CreditCard,
   Landmark,
   CircleDollarSign,
+  Printer,
 } from "lucide-react";
-import { getAccount, formatCurrency } from "@/lib/accounts";
+import { getAccount, formatCurrency, formatDate, type Transaction } from "@/lib/accounts";
 
 export default function AccountHistory() {
   const [, setLocation] = useLocation();
   const params = useParams<{ id: string }>();
   const account = getAccount(params.id || "");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filterType, setFilterType] = useState<"all" | "credit" | "debit">("all");
+  const [currentPage, setCurrentPage] = useState(1);
+  const perPage = 8;
 
   if (!account) {
     return (
@@ -29,6 +40,17 @@ export default function AccountHistory() {
       </div>
     );
   }
+
+  const filteredTransactions = useMemo(() => {
+    return account.transactions.filter((t) => {
+      const matchesSearch = searchQuery === "" || t.description.toLowerCase().includes(searchQuery.toLowerCase()) || t.category.toLowerCase().includes(searchQuery.toLowerCase()) || t.reference.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesFilter = filterType === "all" || t.type === filterType;
+      return matchesSearch && matchesFilter;
+    });
+  }, [account.transactions, searchQuery, filterType]);
+
+  const totalPages = Math.ceil(filteredTransactions.length / perPage);
+  const paginatedTransactions = filteredTransactions.slice((currentPage - 1) * perPage, currentPage * perPage);
 
   const accountIcon = account.type === "checking" ? <Landmark className="w-5 h-5 text-[#c8102e]" /> : account.type === "credit" ? <CreditCard className="w-5 h-5 text-[#c8102e]" /> : <CircleDollarSign className="w-5 h-5 text-[#c8102e]" />;
 
@@ -109,6 +131,158 @@ export default function AccountHistory() {
 
       {/* Content */}
       <div className="max-w-[1400px] mx-auto px-6 py-6">
+        <div className="bg-white rounded-md shadow-sm border border-gray-200" data-testid="section-transaction-history">
+          <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between gap-4">
+            <h2 className="text-sm font-bold text-gray-800 uppercase tracking-wider">Transaction History</h2>
+            <div className="flex items-center gap-3">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <input
+                  type="text"
+                  placeholder="Search transactions..."
+                  value={searchQuery}
+                  onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
+                  className="pl-9 pr-4 py-2 text-sm border border-gray-300 rounded bg-white text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#c8102e]/20 focus:border-[#c8102e]/40 w-[220px]"
+                  data-testid="input-search-transactions"
+                />
+              </div>
+              <div className="flex items-center border border-gray-300 rounded overflow-hidden">
+                <button
+                  onClick={() => { setFilterType("all"); setCurrentPage(1); }}
+                  className={`px-3 py-2 text-xs font-medium transition-colors ${filterType === "all" ? "bg-[#c8102e] text-white" : "bg-white text-gray-600"}`}
+                  data-testid="filter-all"
+                >
+                  All
+                </button>
+                <button
+                  onClick={() => { setFilterType("credit"); setCurrentPage(1); }}
+                  className={`px-3 py-2 text-xs font-medium transition-colors border-l border-gray-300 ${filterType === "credit" ? "bg-[#c8102e] text-white" : "bg-white text-gray-600"}`}
+                  data-testid="filter-credits"
+                >
+                  Credits
+                </button>
+                <button
+                  onClick={() => { setFilterType("debit"); setCurrentPage(1); }}
+                  className={`px-3 py-2 text-xs font-medium transition-colors border-l border-gray-300 ${filterType === "debit" ? "bg-[#c8102e] text-white" : "bg-white text-gray-600"}`}
+                  data-testid="filter-debits"
+                >
+                  Debits
+                </button>
+              </div>
+              <button className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-600 border border-gray-300 rounded bg-white" data-testid="button-print">
+                <Printer className="w-3.5 h-3.5" />
+                Print
+              </button>
+            </div>
+          </div>
+
+          <div className="px-6 py-3 bg-gray-50 border-b border-gray-100 grid grid-cols-12 gap-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            <div className="col-span-1">Date</div>
+            <div className="col-span-4">Description</div>
+            <div className="col-span-2">Category</div>
+            <div className="col-span-2">Reference</div>
+            <div className="col-span-1 text-center">Status</div>
+            <div className="col-span-2 text-right">Amount</div>
+          </div>
+
+          <div className="divide-y divide-gray-50">
+            {paginatedTransactions.length === 0 ? (
+              <div className="px-6 py-12 text-center text-gray-400 text-sm" data-testid="text-no-transactions">
+                No transactions found matching your criteria
+              </div>
+            ) : (
+              paginatedTransactions.map((transaction) => (
+                <TransactionRow key={transaction.id} transaction={transaction} />
+              ))
+            )}
+          </div>
+
+          {totalPages > 1 && (
+            <div className="px-6 py-4 border-t border-gray-100 flex items-center justify-between gap-2">
+              <p className="text-xs text-gray-500">
+                Showing {((currentPage - 1) * perPage) + 1}–{Math.min(currentPage * perPage, filteredTransactions.length)} of {filteredTransactions.length} transactions
+              </p>
+              <div className="flex items-center gap-1">
+                <button
+                  onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+                  disabled={currentPage === 1}
+                  className="w-8 h-8 flex items-center justify-center rounded border border-gray-300 bg-white text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed"
+                  data-testid="button-prev-page"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                  <button
+                    key={page}
+                    onClick={() => setCurrentPage(page)}
+                    className={`w-8 h-8 flex items-center justify-center rounded text-xs font-medium ${
+                      page === currentPage
+                        ? "bg-[#c8102e] text-white"
+                        : "border border-gray-300 bg-white text-gray-600"
+                    }`}
+                    data-testid={`button-page-${page}`}
+                  >
+                    {page}
+                  </button>
+                ))}
+                <button
+                  onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
+                  disabled={currentPage === totalPages}
+                  className="w-8 h-8 flex items-center justify-center rounded border border-gray-300 bg-white text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed"
+                  data-testid="button-next-page"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TransactionRow({ transaction }: { transaction: Transaction }) {
+  return (
+    <div className="px-6 py-3.5 grid grid-cols-12 gap-4 items-center" data-testid={`transaction-row-${transaction.id}`}>
+      <div className="col-span-1">
+        <p className="text-xs text-gray-600">{formatDate(transaction.date)}</p>
+      </div>
+      <div className="col-span-4">
+        <div className="flex items-center gap-3">
+          <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
+            transaction.type === "credit" ? "bg-green-50" : "bg-red-50"
+          }`}>
+            {transaction.type === "credit" ? (
+              <ArrowDownLeft className="w-3.5 h-3.5 text-green-600" />
+            ) : (
+              <ArrowUpRight className="w-3.5 h-3.5 text-red-500" />
+            )}
+          </div>
+          <p className="text-sm text-gray-800">{transaction.description}</p>
+        </div>
+      </div>
+      <div className="col-span-2">
+        <span className="inline-flex px-2 py-0.5 rounded-full bg-gray-100 text-xs text-gray-600">{transaction.category}</span>
+      </div>
+      <div className="col-span-2">
+        <p className="text-xs text-gray-400 font-mono">{transaction.reference}</p>
+      </div>
+      <div className="col-span-1 text-center">
+        <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-medium ${
+          transaction.status === "completed"
+            ? "bg-green-50 text-green-700"
+            : transaction.status === "pending"
+              ? "bg-yellow-50 text-yellow-700"
+              : "bg-red-50 text-red-600"
+        }`}>
+          {transaction.status === "completed" ? "Completed" : transaction.status === "pending" ? "Pending" : "Failed"}
+        </span>
+      </div>
+      <div className="col-span-2 text-right">
+        <p className={`text-sm font-semibold ${transaction.type === "credit" ? "text-green-600" : "text-red-500"}`}>
+          {transaction.type === "credit" ? "+" : "-"}{formatCurrency(transaction.amount)}
+        </p>
       </div>
     </div>
   );
