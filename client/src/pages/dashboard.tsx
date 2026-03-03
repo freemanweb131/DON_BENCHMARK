@@ -16,6 +16,7 @@ import {
   ArrowUpRight,
   ArrowDownLeft,
 } from "lucide-react";
+import { accounts, formatCurrency } from "@/lib/accounts";
 
 export default function Dashboard() {
   const [, setLocation] = useLocation();
@@ -23,6 +24,12 @@ export default function Dashboard() {
   const handleLogout = () => {
     setLocation("/");
   };
+
+  const checking = accounts.find((a) => a.id === "checking")!;
+  const business = accounts.find((a) => a.id === "business")!;
+  const credit = accounts.find((a) => a.id === "credit")!;
+  const savings = accounts.find((a) => a.id === "savings")!;
+  const totalBalance = checking.balance + business.balance + savings.balance;
 
   return (
     <div className="min-h-screen bg-[#f0f0f0]" data-testid="page-dashboard">
@@ -72,7 +79,14 @@ export default function Dashboard() {
           {/* Left Column - Accounts */}
           <div className="col-span-8 space-y-4">
             {/* Checkings Account */}
-            <div className="bg-white rounded-md shadow-sm border border-gray-200" data-testid="card-checking">
+            <div
+              onClick={() => setLocation("/account/checking")}
+              className="bg-white rounded-md shadow-sm border border-gray-200 cursor-pointer transition-all hover:shadow-md hover:border-gray-300"
+              data-testid="card-checking"
+              role="link"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === "Enter" && setLocation("/account/checking")}
+            >
               <div className="p-5">
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -85,15 +99,23 @@ export default function Dashboard() {
                     <div className="text-gray-400 text-xs mt-1">Last login: November 2, 2021, 9:19 pm</div>
                     <div className="text-gray-400 text-xs">IP: 210.70.58</div>
                   </div>
-                  <div className="text-right">
-                    <p className="text-3xl font-bold text-gray-900" data-testid="text-checking-balance">$51,209.00</p>
+                  <div className="text-right flex items-center gap-3">
+                    <p className="text-3xl font-bold text-gray-900" data-testid="text-checking-balance">{formatCurrency(checking.balance)}</p>
+                    <ChevronRight className="w-5 h-5 text-gray-300" />
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Business Checking Account */}
-            <div className="bg-white rounded-md shadow-sm border border-gray-200" data-testid="card-business-checking">
+            <div
+              onClick={() => setLocation("/account/business")}
+              className="bg-white rounded-md shadow-sm border border-gray-200 cursor-pointer transition-all hover:shadow-md hover:border-gray-300"
+              data-testid="card-business-checking"
+              role="link"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === "Enter" && setLocation("/account/business")}
+            >
               <div className="p-5">
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -105,15 +127,23 @@ export default function Dashboard() {
                     </div>
                     <div className="text-gray-400 text-xs mt-1">CA</div>
                   </div>
-                  <div className="text-right">
-                    <p className="text-3xl font-bold text-gray-900" data-testid="text-business-balance">$12,309,060.00</p>
+                  <div className="text-right flex items-center gap-3">
+                    <p className="text-3xl font-bold text-gray-900" data-testid="text-business-balance">{formatCurrency(business.balance)}</p>
+                    <ChevronRight className="w-5 h-5 text-gray-300" />
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Credit Account */}
-            <div className="bg-white rounded-md shadow-sm border border-gray-200" data-testid="card-credit">
+            <div
+              onClick={() => setLocation("/account/credit")}
+              className="bg-white rounded-md shadow-sm border border-gray-200 cursor-pointer transition-all hover:shadow-md hover:border-gray-300"
+              data-testid="card-credit"
+              role="link"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === "Enter" && setLocation("/account/credit")}
+            >
               <div className="p-5">
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -124,18 +154,26 @@ export default function Dashboard() {
                       <span className="text-xs text-gray-500 uppercase tracking-wider font-medium">Credit Account</span>
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="text-right flex items-center gap-3">
                     <div className="flex items-center gap-2">
-                      <span className="text-4xl font-bold text-[#2e7d32]" data-testid="text-credit-score">780</span>
+                      <span className="text-4xl font-bold text-[#2e7d32]" data-testid="text-credit-score">{credit.creditScore}</span>
                       <span className="text-sm text-gray-500">credit score</span>
                     </div>
+                    <ChevronRight className="w-5 h-5 text-gray-300" />
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Savings Account */}
-            <div className="bg-white rounded-md shadow-sm border border-gray-200" data-testid="card-savings">
+            <div
+              onClick={() => setLocation("/account/savings")}
+              className="bg-white rounded-md shadow-sm border border-gray-200 cursor-pointer transition-all hover:shadow-md hover:border-gray-300"
+              data-testid="card-savings"
+              role="link"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === "Enter" && setLocation("/account/savings")}
+            >
               <div className="p-5">
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -146,8 +184,9 @@ export default function Dashboard() {
                       <span className="text-xs text-gray-500 uppercase tracking-wider font-medium">(***9833) Savings Account</span>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <p className="text-3xl font-bold text-gray-900" data-testid="text-savings-balance">$1,642,735.00</p>
+                  <div className="text-right flex items-center gap-3">
+                    <p className="text-3xl font-bold text-gray-900" data-testid="text-savings-balance">{formatCurrency(savings.balance)}</p>
+                    <ChevronRight className="w-5 h-5 text-gray-300" />
                   </div>
                 </div>
               </div>
@@ -186,72 +225,32 @@ export default function Dashboard() {
               <div className="p-5 border-b border-gray-100">
                 <div className="flex items-center justify-between gap-1">
                   <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider">Recent Transactions</h3>
-                  <a href="#" className="text-[#c8102e] text-sm font-medium flex items-center gap-1" data-testid="link-view-all">
+                  <a href="#" onClick={(e) => { e.preventDefault(); setLocation("/account/checking"); }} className="text-[#c8102e] text-sm font-medium flex items-center gap-1" data-testid="link-view-all">
                     View All <ChevronRight className="w-4 h-4" />
                   </a>
                 </div>
               </div>
               <div className="divide-y divide-gray-50">
-                <div className="px-5 py-4 flex items-center justify-between gap-2" data-testid="transaction-1">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-green-50 flex items-center justify-center flex-shrink-0">
-                      <ArrowDownLeft className="w-4 h-4 text-green-600" />
+                {checking.transactions.slice(0, 5).map((t) => (
+                  <div key={t.id} className="px-5 py-4 flex items-center justify-between gap-2" data-testid={`transaction-${t.id}`}>
+                    <div className="flex items-center gap-3">
+                      <div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 ${t.type === "credit" ? "bg-green-50" : "bg-red-50"}`}>
+                        {t.type === "credit" ? (
+                          <ArrowDownLeft className="w-4 h-4 text-green-600" />
+                        ) : (
+                          <ArrowUpRight className="w-4 h-4 text-red-500" />
+                        )}
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium text-gray-800">{t.description}</p>
+                        <p className="text-xs text-gray-400">{new Date(t.date + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-sm font-medium text-gray-800">Direct Deposit - Payroll</p>
-                      <p className="text-xs text-gray-400">Oct 29, 2021</p>
-                    </div>
+                    <span className={`text-sm font-semibold ${t.type === "credit" ? "text-green-600" : "text-red-500"}`}>
+                      {t.type === "credit" ? "+" : "-"}{formatCurrency(t.amount)}
+                    </span>
                   </div>
-                  <span className="text-sm font-semibold text-green-600" data-testid="text-transaction-1-amount">+$8,450.00</span>
-                </div>
-                <div className="px-5 py-4 flex items-center justify-between gap-2" data-testid="transaction-2">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center flex-shrink-0">
-                      <ArrowUpRight className="w-4 h-4 text-red-500" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-gray-800">Wire Transfer - ABC Corp</p>
-                      <p className="text-xs text-gray-400">Oct 28, 2021</p>
-                    </div>
-                  </div>
-                  <span className="text-sm font-semibold text-red-500" data-testid="text-transaction-2-amount">-$25,000.00</span>
-                </div>
-                <div className="px-5 py-4 flex items-center justify-between gap-2" data-testid="transaction-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center flex-shrink-0">
-                      <ArrowUpRight className="w-4 h-4 text-red-500" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-gray-800">POS Purchase - Whole Foods</p>
-                      <p className="text-xs text-gray-400">Oct 27, 2021</p>
-                    </div>
-                  </div>
-                  <span className="text-sm font-semibold text-red-500" data-testid="text-transaction-3-amount">-$342.18</span>
-                </div>
-                <div className="px-5 py-4 flex items-center justify-between gap-2" data-testid="transaction-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-green-50 flex items-center justify-center flex-shrink-0">
-                      <ArrowDownLeft className="w-4 h-4 text-green-600" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-gray-800">ACH Credit - Investment Return</p>
-                      <p className="text-xs text-gray-400">Oct 25, 2021</p>
-                    </div>
-                  </div>
-                  <span className="text-sm font-semibold text-green-600" data-testid="text-transaction-4-amount">+$12,500.00</span>
-                </div>
-                <div className="px-5 py-4 flex items-center justify-between gap-2" data-testid="transaction-5">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center flex-shrink-0">
-                      <ArrowUpRight className="w-4 h-4 text-red-500" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-gray-800">Bill Pay - Electric Company</p>
-                      <p className="text-xs text-gray-400">Oct 24, 2021</p>
-                    </div>
-                  </div>
-                  <span className="text-sm font-semibold text-red-500" data-testid="text-transaction-5-amount">-$189.50</span>
-                </div>
+                ))}
               </div>
             </div>
           </div>
@@ -260,7 +259,6 @@ export default function Dashboard() {
           <div className="col-span-4 space-y-4">
             {/* Bank Cards Stack */}
             <div className="relative h-[220px]" data-testid="section-cards">
-              {/* Benchmark Bank Red Card */}
               <div className="absolute top-0 left-0 w-[260px] h-[160px] rounded-xl bg-gradient-to-br from-[#c8102e] to-[#8b0a1e] shadow-lg p-5 z-30" data-testid="card-debit-red">
                 <div className="flex items-start justify-between gap-1 mb-8">
                   <div>
@@ -271,51 +269,35 @@ export default function Dashboard() {
                     <div className="w-6 h-6 rounded-full bg-[#f79e1b] opacity-80 -ml-3" />
                   </div>
                 </div>
-                <div className="text-white/80 text-xs tracking-[0.25em] mb-3 font-mono">
-                  XXXX XXXX XXXX 4582
-                </div>
+                <div className="text-white/80 text-xs tracking-[0.25em] mb-3 font-mono">XXXX XXXX XXXX 4582</div>
                 <div className="flex items-end justify-between gap-1">
-                  <div>
-                    <p className="text-white text-xs font-medium">JUSTIN THEOBALD</p>
-                  </div>
+                  <p className="text-white text-xs font-medium">JUSTIN THEOBALD</p>
                   <p className="text-white/60 text-[10px]">DEBIT</p>
                 </div>
               </div>
-
-              {/* Dark Card */}
               <div className="absolute top-4 left-[40px] w-[260px] h-[160px] rounded-xl bg-gradient-to-br from-[#2a2a2a] to-[#111] shadow-lg p-5 z-20" data-testid="card-debit-dark">
                 <div className="flex items-start justify-between gap-1 mb-8">
-                  <div>
-                    <p className="text-white/50 text-[10px] uppercase tracking-widest">Benchmark Bank</p>
-                  </div>
+                  <p className="text-white/50 text-[10px] uppercase tracking-widest">Benchmark Bank</p>
                   <div className="flex items-center gap-1">
                     <div className="w-5 h-5 rounded-full bg-blue-500 opacity-70" />
                     <div className="w-5 h-5 rounded-full bg-blue-300 opacity-70 -ml-2.5" />
                   </div>
                 </div>
-                <div className="text-white/60 text-xs tracking-[0.25em] mb-3 font-mono">
-                  XXXX XXXX XXXX 7291
-                </div>
+                <div className="text-white/60 text-xs tracking-[0.25em] mb-3 font-mono">XXXX XXXX XXXX 7291</div>
                 <div className="flex items-end justify-between gap-1">
                   <p className="text-white/80 text-xs font-medium">JUSTIN THEOBALD</p>
                   <p className="text-white/40 text-[10px]">CREDIT</p>
                 </div>
               </div>
-
-              {/* Blue Card */}
               <div className="absolute top-8 left-[80px] w-[260px] h-[160px] rounded-xl bg-gradient-to-br from-[#1565c0] to-[#0d47a1] shadow-lg p-5 z-10" data-testid="card-debit-blue">
                 <div className="flex items-start justify-between gap-1 mb-8">
-                  <div>
-                    <p className="text-white/50 text-[10px] uppercase tracking-widest">Benchmark Bank</p>
-                  </div>
+                  <p className="text-white/50 text-[10px] uppercase tracking-widest">Benchmark Bank</p>
                   <div className="flex items-center gap-1">
                     <div className="w-5 h-5 rounded-full bg-yellow-400 opacity-70" />
                     <div className="w-5 h-5 rounded-full bg-yellow-200 opacity-70 -ml-2.5" />
                   </div>
                 </div>
-                <div className="text-white/60 text-xs tracking-[0.25em] mb-3 font-mono">
-                  XXXX XXXX XXXX 3018
-                </div>
+                <div className="text-white/60 text-xs tracking-[0.25em] mb-3 font-mono">XXXX XXXX XXXX 3018</div>
                 <div className="flex items-end justify-between gap-1">
                   <p className="text-white/80 text-xs font-medium">JUSTIN THEOBALD</p>
                   <p className="text-white/40 text-[10px]">VISA</p>
@@ -323,7 +305,7 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {/* Settings / Quick Links */}
+            {/* Settings */}
             <div className="bg-white rounded-md shadow-sm border border-gray-200" data-testid="section-settings">
               <div className="p-4 border-b border-gray-100">
                 <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider flex items-center gap-2">
@@ -359,20 +341,20 @@ export default function Dashboard() {
               <div className="p-4 space-y-3">
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-sm text-gray-500">Total Balance</span>
-                  <span className="text-sm font-bold text-gray-900" data-testid="text-total-balance">$14,003,004.00</span>
+                  <span className="text-sm font-bold text-gray-900" data-testid="text-total-balance">{formatCurrency(totalBalance)}</span>
                 </div>
                 <div className="w-full h-px bg-gray-100" />
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-sm text-gray-500">Checking</span>
-                  <span className="text-sm font-medium text-gray-700">$51,209.00</span>
+                  <span className="text-sm font-medium text-gray-700">{formatCurrency(checking.balance)}</span>
                 </div>
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-sm text-gray-500">Business</span>
-                  <span className="text-sm font-medium text-gray-700">$12,309,060.00</span>
+                  <span className="text-sm font-medium text-gray-700">{formatCurrency(business.balance)}</span>
                 </div>
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-sm text-gray-500">Savings</span>
-                  <span className="text-sm font-medium text-gray-700">$1,642,735.00</span>
+                  <span className="text-sm font-medium text-gray-700">{formatCurrency(savings.balance)}</span>
                 </div>
               </div>
             </div>

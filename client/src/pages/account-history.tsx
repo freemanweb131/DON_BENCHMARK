@@ -1,0 +1,343 @@
+import { useState, useMemo } from "react";
+import { useLocation, useParams } from "wouter";
+import {
+  MapPin,
+  PlusCircle,
+  ChevronDown,
+  User,
+  LogOut,
+  ArrowLeft,
+  ArrowUpRight,
+  ArrowDownLeft,
+  Search,
+  Download,
+  Filter,
+  Calendar,
+  ChevronRight,
+  ChevronLeft,
+  CreditCard,
+  Landmark,
+  CircleDollarSign,
+  TrendingUp,
+  TrendingDown,
+  FileText,
+  Printer,
+} from "lucide-react";
+import { getAccount, formatCurrency, formatDate, formatDateLong, type Transaction } from "@/lib/accounts";
+
+export default function AccountHistory() {
+  const [, setLocation] = useLocation();
+  const params = useParams<{ id: string }>();
+  const account = getAccount(params.id || "");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filterType, setFilterType] = useState<"all" | "credit" | "debit">("all");
+  const [currentPage, setCurrentPage] = useState(1);
+  const perPage = 8;
+
+  if (!account) {
+    return (
+      <div className="min-h-screen bg-[#f0f0f0] flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-gray-500 text-lg">Account not found</p>
+          <button onClick={() => setLocation("/dashboard")} className="text-[#c8102e] mt-4 text-sm font-medium" data-testid="link-back-dashboard">
+            Back to Dashboard
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const filteredTransactions = useMemo(() => {
+    return account.transactions.filter((t) => {
+      const matchesSearch = searchQuery === "" || t.description.toLowerCase().includes(searchQuery.toLowerCase()) || t.category.toLowerCase().includes(searchQuery.toLowerCase()) || t.reference.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesFilter = filterType === "all" || t.type === filterType;
+      return matchesSearch && matchesFilter;
+    });
+  }, [account.transactions, searchQuery, filterType]);
+
+  const totalPages = Math.ceil(filteredTransactions.length / perPage);
+  const paginatedTransactions = filteredTransactions.slice((currentPage - 1) * perPage, currentPage * perPage);
+
+  const totalCredits = account.transactions.filter((t) => t.type === "credit").reduce((sum, t) => sum + t.amount, 0);
+  const totalDebits = account.transactions.filter((t) => t.type === "debit").reduce((sum, t) => sum + t.amount, 0);
+
+  const accountIcon = account.type === "checking" ? <Landmark className="w-5 h-5 text-[#c8102e]" /> : account.type === "credit" ? <CreditCard className="w-5 h-5 text-[#c8102e]" /> : <CircleDollarSign className="w-5 h-5 text-[#c8102e]" />;
+
+  return (
+    <div className="min-h-screen bg-[#f0f0f0]" data-testid="page-account-history">
+      {/* Top Navigation Bar */}
+      <div className="bg-[#1a1a1a] text-white">
+        <div className="max-w-[1400px] mx-auto flex items-center justify-between gap-1 px-6 py-3">
+          <div className="flex items-center gap-6">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-full bg-[#c8102e] flex items-center justify-center flex-shrink-0">
+                <span className="text-white font-bold text-xs" style={{ fontFamily: "'Playfair Display', serif" }}>BB</span>
+              </div>
+            </div>
+            <a href="#" className="flex items-center gap-1.5 text-white/80 text-sm transition-colors" data-testid="link-atm-locator">
+              <MapPin className="w-4 h-4" />
+              ATM or Branch Locator
+            </a>
+            <a href="#" className="flex items-center gap-1.5 text-white/80 text-sm transition-colors" data-testid="link-add-account">
+              <PlusCircle className="w-4 h-4" />
+              Add account
+            </a>
+            <a href="#" className="flex items-center gap-1 text-white/80 text-sm transition-colors" data-testid="link-others">
+              Others <ChevronDown className="w-3.5 h-3.5" />
+            </a>
+          </div>
+          <div className="flex items-center gap-4">
+            <a href="#" onClick={(e) => { e.preventDefault(); setLocation("/profile"); }} className="flex items-center gap-1.5 text-white/80 text-sm transition-colors" data-testid="link-my-profile">
+              <User className="w-4 h-4" />
+              My profile
+            </a>
+            <button onClick={() => setLocation("/")} className="flex items-center gap-1.5 text-white/80 text-sm transition-colors" data-testid="button-logout" aria-label="Log out">
+              <LogOut className="w-4 h-4" />
+              Log out
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Account Header */}
+      <div className="bg-white border-b border-gray-200">
+        <div className="max-w-[1400px] mx-auto px-6 py-5">
+          <div className="flex items-center gap-2 mb-4">
+            <button onClick={() => setLocation("/dashboard")} className="text-gray-500 flex items-center gap-1 text-sm" data-testid="button-back-dashboard">
+              <ArrowLeft className="w-4 h-4" />
+              Back to Dashboard
+            </button>
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-[#c8102e]/10 flex items-center justify-center flex-shrink-0">
+                {accountIcon}
+              </div>
+              <div>
+                <h1 className="text-xl font-bold text-gray-900 uppercase tracking-wide" data-testid="text-account-name">{account.name}</h1>
+                <p className="text-sm text-gray-500 mt-0.5">Account {account.number}</p>
+              </div>
+            </div>
+            <div className="text-right">
+              {account.type === "credit" ? (
+                <div>
+                  <div className="flex items-center gap-2 justify-end">
+                    <span className="text-4xl font-bold text-[#2e7d32]" data-testid="text-account-balance">{account.creditScore}</span>
+                    <span className="text-sm text-gray-500">credit score</span>
+                  </div>
+                  <p className="text-xs text-gray-400 mt-1">Available Credit: {formatCurrency(account.availableBalance)}</p>
+                </div>
+              ) : (
+                <div>
+                  <p className="text-3xl font-bold text-gray-900" data-testid="text-account-balance">{formatCurrency(account.balance)}</p>
+                  <p className="text-xs text-gray-400 mt-1">Available Balance: {formatCurrency(account.availableBalance)}</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="max-w-[1400px] mx-auto px-6 py-6">
+        {/* Summary Cards */}
+        <div className="grid grid-cols-3 gap-4 mb-6">
+          <div className="bg-white rounded-md shadow-sm border border-gray-200 p-5" data-testid="card-summary-balance">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-9 h-9 rounded-lg bg-blue-50 flex items-center justify-center">
+                <CircleDollarSign className="w-5 h-5 text-blue-600" />
+              </div>
+              <span className="text-xs text-gray-400 uppercase tracking-wider font-medium">Current Balance</span>
+            </div>
+            <p className="text-2xl font-bold text-gray-900">
+              {account.type === "credit" ? formatCurrency(0) : formatCurrency(account.balance)}
+            </p>
+          </div>
+          <div className="bg-white rounded-md shadow-sm border border-gray-200 p-5" data-testid="card-summary-credits">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-9 h-9 rounded-lg bg-green-50 flex items-center justify-center">
+                <TrendingUp className="w-5 h-5 text-green-600" />
+              </div>
+              <span className="text-xs text-gray-400 uppercase tracking-wider font-medium">Total Credits</span>
+            </div>
+            <p className="text-2xl font-bold text-green-600">{formatCurrency(totalCredits)}</p>
+          </div>
+          <div className="bg-white rounded-md shadow-sm border border-gray-200 p-5" data-testid="card-summary-debits">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-9 h-9 rounded-lg bg-red-50 flex items-center justify-center">
+                <TrendingDown className="w-5 h-5 text-red-500" />
+              </div>
+              <span className="text-xs text-gray-400 uppercase tracking-wider font-medium">Total Debits</span>
+            </div>
+            <p className="text-2xl font-bold text-red-500">{formatCurrency(totalDebits)}</p>
+          </div>
+        </div>
+
+        {/* Transaction History Table */}
+        <div className="bg-white rounded-md shadow-sm border border-gray-200" data-testid="section-transaction-history">
+          {/* Toolbar */}
+          <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between gap-4">
+            <h2 className="text-sm font-bold text-gray-800 uppercase tracking-wider">Transaction History</h2>
+            <div className="flex items-center gap-3">
+              {/* Search */}
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <input
+                  type="text"
+                  placeholder="Search transactions..."
+                  value={searchQuery}
+                  onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
+                  className="pl-9 pr-4 py-2 text-sm border border-gray-300 rounded bg-white text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#c8102e]/20 focus:border-[#c8102e]/40 w-[220px]"
+                  data-testid="input-search-transactions"
+                />
+              </div>
+              {/* Filter */}
+              <div className="flex items-center border border-gray-300 rounded overflow-hidden">
+                <button
+                  onClick={() => { setFilterType("all"); setCurrentPage(1); }}
+                  className={`px-3 py-2 text-xs font-medium transition-colors ${filterType === "all" ? "bg-[#c8102e] text-white" : "bg-white text-gray-600"}`}
+                  data-testid="filter-all"
+                >
+                  All
+                </button>
+                <button
+                  onClick={() => { setFilterType("credit"); setCurrentPage(1); }}
+                  className={`px-3 py-2 text-xs font-medium transition-colors border-l border-gray-300 ${filterType === "credit" ? "bg-[#c8102e] text-white" : "bg-white text-gray-600"}`}
+                  data-testid="filter-credits"
+                >
+                  Credits
+                </button>
+                <button
+                  onClick={() => { setFilterType("debit"); setCurrentPage(1); }}
+                  className={`px-3 py-2 text-xs font-medium transition-colors border-l border-gray-300 ${filterType === "debit" ? "bg-[#c8102e] text-white" : "bg-white text-gray-600"}`}
+                  data-testid="filter-debits"
+                >
+                  Debits
+                </button>
+              </div>
+              {/* Actions */}
+              <button className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-600 border border-gray-300 rounded bg-white" data-testid="button-download">
+                <Download className="w-3.5 h-3.5" />
+                Export
+              </button>
+              <button className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-600 border border-gray-300 rounded bg-white" data-testid="button-print">
+                <Printer className="w-3.5 h-3.5" />
+                Print
+              </button>
+            </div>
+          </div>
+
+          {/* Table Header */}
+          <div className="px-6 py-3 bg-gray-50 border-b border-gray-100 grid grid-cols-12 gap-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            <div className="col-span-1">Date</div>
+            <div className="col-span-4">Description</div>
+            <div className="col-span-2">Category</div>
+            <div className="col-span-2">Reference</div>
+            <div className="col-span-1 text-center">Status</div>
+            <div className="col-span-2 text-right">Amount</div>
+          </div>
+
+          {/* Transaction Rows */}
+          <div className="divide-y divide-gray-50">
+            {paginatedTransactions.length === 0 ? (
+              <div className="px-6 py-12 text-center text-gray-400 text-sm" data-testid="text-no-transactions">
+                No transactions found matching your criteria
+              </div>
+            ) : (
+              paginatedTransactions.map((transaction) => (
+                <TransactionRow key={transaction.id} transaction={transaction} />
+              ))
+            )}
+          </div>
+
+          {/* Pagination */}
+          {totalPages > 1 && (
+            <div className="px-6 py-4 border-t border-gray-100 flex items-center justify-between gap-2">
+              <p className="text-xs text-gray-500">
+                Showing {((currentPage - 1) * perPage) + 1}–{Math.min(currentPage * perPage, filteredTransactions.length)} of {filteredTransactions.length} transactions
+              </p>
+              <div className="flex items-center gap-1">
+                <button
+                  onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+                  disabled={currentPage === 1}
+                  className="w-8 h-8 flex items-center justify-center rounded border border-gray-300 bg-white text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed"
+                  data-testid="button-prev-page"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                  <button
+                    key={page}
+                    onClick={() => setCurrentPage(page)}
+                    className={`w-8 h-8 flex items-center justify-center rounded text-xs font-medium ${
+                      page === currentPage
+                        ? "bg-[#c8102e] text-white"
+                        : "border border-gray-300 bg-white text-gray-600"
+                    }`}
+                    data-testid={`button-page-${page}`}
+                  >
+                    {page}
+                  </button>
+                ))}
+                <button
+                  onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
+                  disabled={currentPage === totalPages}
+                  className="w-8 h-8 flex items-center justify-center rounded border border-gray-300 bg-white text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed"
+                  data-testid="button-next-page"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TransactionRow({ transaction }: { transaction: Transaction }) {
+  return (
+    <div className="px-6 py-3.5 grid grid-cols-12 gap-4 items-center" data-testid={`transaction-row-${transaction.id}`}>
+      <div className="col-span-1">
+        <p className="text-xs text-gray-600">{formatDate(transaction.date)}</p>
+      </div>
+      <div className="col-span-4">
+        <div className="flex items-center gap-3">
+          <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
+            transaction.type === "credit" ? "bg-green-50" : "bg-red-50"
+          }`}>
+            {transaction.type === "credit" ? (
+              <ArrowDownLeft className="w-3.5 h-3.5 text-green-600" />
+            ) : (
+              <ArrowUpRight className="w-3.5 h-3.5 text-red-500" />
+            )}
+          </div>
+          <p className="text-sm text-gray-800">{transaction.description}</p>
+        </div>
+      </div>
+      <div className="col-span-2">
+        <span className="inline-flex px-2 py-0.5 rounded-full bg-gray-100 text-xs text-gray-600">{transaction.category}</span>
+      </div>
+      <div className="col-span-2">
+        <p className="text-xs text-gray-400 font-mono">{transaction.reference}</p>
+      </div>
+      <div className="col-span-1 text-center">
+        <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-medium ${
+          transaction.status === "completed"
+            ? "bg-green-50 text-green-700"
+            : transaction.status === "pending"
+              ? "bg-yellow-50 text-yellow-700"
+              : "bg-red-50 text-red-600"
+        }`}>
+          {transaction.status === "completed" ? "Completed" : transaction.status === "pending" ? "Pending" : "Failed"}
+        </span>
+      </div>
+      <div className="col-span-2 text-right">
+        <p className={`text-sm font-semibold ${transaction.type === "credit" ? "text-green-600" : "text-red-500"}`}>
+          {transaction.type === "credit" ? "+" : "-"}{formatCurrency(transaction.amount)}
+        </p>
+      </div>
+    </div>
+  );
+}
