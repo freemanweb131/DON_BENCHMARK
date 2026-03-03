@@ -88,27 +88,27 @@ export default function Dashboard() {
             {/* Checkings Account */}
             <div
               onClick={() => setLocation("/account/checking")}
-              className="bg-white rounded-md shadow-sm border border-gray-200 cursor-pointer transition-all hover:shadow-md hover:border-gray-300"
+              className="bg-white rounded-lg border border-gray-100 cursor-pointer transition-all duration-200 hover:shadow-lg hover:border-gray-200 hover:-translate-y-0.5 group"
               data-testid="card-checking"
               role="link"
               tabIndex={0}
               onKeyDown={(e) => e.key === "Enter" && setLocation("/account/checking")}
             >
-              <div className="p-5">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <div className="w-7 h-7 rounded-full bg-[#c8102e]/10 flex items-center justify-center">
-                        <Landmark className="w-4 h-4 text-[#c8102e]" />
-                      </div>
-                      <span className="text-xs text-gray-500 uppercase tracking-wider font-medium">Checkings Account</span>
+              <div className="px-6 py-5">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-full bg-[#c8102e]/8 flex items-center justify-center flex-shrink-0">
+                      <Landmark className="w-5 h-5 text-[#c8102e]" />
                     </div>
-                    <div className="text-gray-400 text-xs mt-1">Last login: November 2, 2021, 9:19 pm</div>
-                    <div className="text-gray-400 text-xs">IP: 210.70.58</div>
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wide">Checkings Account</h3>
+                      <p className="text-xs text-gray-400 mt-0.5">Last login: November 2, 2021, 9:19 pm</p>
+                      <p className="text-xs text-gray-400">IP: 210.70.58</p>
+                    </div>
                   </div>
-                  <div className="text-right flex items-center gap-3">
-                    <p className="text-3xl font-bold text-gray-900" data-testid="text-checking-balance">{formatCurrency(checking.balance)}</p>
-                    <ChevronRight className="w-5 h-5 text-gray-300" />
+                  <div className="flex items-center gap-3 flex-shrink-0">
+                    <p className="text-[28px] font-bold text-[#1a1a2e] tabular-nums" data-testid="text-checking-balance">{formatCurrency(checking.balance)}</p>
+                    <ChevronRight className="w-5 h-5 text-gray-300 group-hover:text-[#c8102e] transition-colors" />
                   </div>
                 </div>
               </div>
@@ -117,26 +117,26 @@ export default function Dashboard() {
             {/* Business Checking Account */}
             <div
               onClick={() => setLocation("/account/business")}
-              className="bg-white rounded-md shadow-sm border border-gray-200 cursor-pointer transition-all hover:shadow-md hover:border-gray-300"
+              className="bg-white rounded-lg border border-gray-100 cursor-pointer transition-all duration-200 hover:shadow-lg hover:border-gray-200 hover:-translate-y-0.5 group"
               data-testid="card-business-checking"
               role="link"
               tabIndex={0}
               onKeyDown={(e) => e.key === "Enter" && setLocation("/account/business")}
             >
-              <div className="p-5">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <div className="w-7 h-7 rounded-full bg-[#c8102e]/10 flex items-center justify-center">
-                        <CircleDollarSign className="w-4 h-4 text-[#c8102e]" />
-                      </div>
-                      <span className="text-xs text-gray-500 uppercase tracking-wider font-medium">(***1981) Business Checking Account</span>
+              <div className="px-6 py-5">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-full bg-[#c8102e]/8 flex items-center justify-center flex-shrink-0">
+                      <CircleDollarSign className="w-5 h-5 text-[#c8102e]" />
                     </div>
-                    <div className="text-gray-400 text-xs mt-1">CA</div>
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wide">(***1981) Business Checking Account</h3>
+                      <p className="text-xs text-gray-400 mt-0.5">CA</p>
+                    </div>
                   </div>
-                  <div className="text-right flex items-center gap-3">
-                    <p className="text-3xl font-bold text-gray-900" data-testid="text-business-balance">{formatCurrency(business.balance)}</p>
-                    <ChevronRight className="w-5 h-5 text-gray-300" />
+                  <div className="flex items-center gap-3 flex-shrink-0">
+                    <p className="text-[28px] font-bold text-[#1a1a2e] tabular-nums" data-testid="text-business-balance">{formatCurrency(business.balance)}</p>
+                    <ChevronRight className="w-5 h-5 text-gray-300 group-hover:text-[#c8102e] transition-colors" />
                   </div>
                 </div>
               </div>
@@ -145,28 +145,28 @@ export default function Dashboard() {
             {/* Credit Account */}
             <div
               onClick={() => setLocation("/account/credit")}
-              className="bg-white rounded-md shadow-sm border border-gray-200 cursor-pointer transition-all hover:shadow-md hover:border-gray-300"
+              className="bg-white rounded-lg border border-gray-100 cursor-pointer transition-all duration-200 hover:shadow-lg hover:border-gray-200 hover:-translate-y-0.5 group"
               data-testid="card-credit"
               role="link"
               tabIndex={0}
               onKeyDown={(e) => e.key === "Enter" && setLocation("/account/credit")}
             >
-              <div className="p-5">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <div className="w-7 h-7 rounded-full bg-[#c8102e]/10 flex items-center justify-center">
-                        <CreditCard className="w-4 h-4 text-[#c8102e]" />
-                      </div>
-                      <span className="text-xs text-gray-500 uppercase tracking-wider font-medium">Credit Account</span>
+              <div className="px-6 py-5">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-full bg-[#c8102e]/8 flex items-center justify-center flex-shrink-0">
+                      <CreditCard className="w-5 h-5 text-[#c8102e]" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wide">Credit Account</h3>
                     </div>
                   </div>
-                  <div className="text-right flex items-center gap-3">
-                    <div className="flex items-center gap-2">
-                      <span className="text-4xl font-bold text-[#2e7d32]" data-testid="text-credit-score">{credit.creditScore}</span>
-                      <span className="text-sm text-gray-500">credit score</span>
+                  <div className="flex items-center gap-3 flex-shrink-0">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-[32px] font-bold text-[#2e7d32] tabular-nums" data-testid="text-credit-score">{credit.creditScore}</span>
+                      <span className="text-sm text-gray-400 font-medium">credit score</span>
                     </div>
-                    <ChevronRight className="w-5 h-5 text-gray-300" />
+                    <ChevronRight className="w-5 h-5 text-gray-300 group-hover:text-[#c8102e] transition-colors" />
                   </div>
                 </div>
               </div>
@@ -175,25 +175,25 @@ export default function Dashboard() {
             {/* Savings Account */}
             <div
               onClick={() => setLocation("/account/savings")}
-              className="bg-white rounded-md shadow-sm border border-gray-200 cursor-pointer transition-all hover:shadow-md hover:border-gray-300"
+              className="bg-white rounded-lg border border-gray-100 cursor-pointer transition-all duration-200 hover:shadow-lg hover:border-gray-200 hover:-translate-y-0.5 group"
               data-testid="card-savings"
               role="link"
               tabIndex={0}
               onKeyDown={(e) => e.key === "Enter" && setLocation("/account/savings")}
             >
-              <div className="p-5">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <div className="w-7 h-7 rounded-full bg-[#c8102e]/10 flex items-center justify-center">
-                        <CircleDollarSign className="w-4 h-4 text-[#c8102e]" />
-                      </div>
-                      <span className="text-xs text-gray-500 uppercase tracking-wider font-medium">(***9833) Savings Account</span>
+              <div className="px-6 py-5">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-full bg-[#c8102e]/8 flex items-center justify-center flex-shrink-0">
+                      <CircleDollarSign className="w-5 h-5 text-[#c8102e]" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wide">(***9833) Savings Account</h3>
                     </div>
                   </div>
-                  <div className="text-right flex items-center gap-3">
-                    <p className="text-3xl font-bold text-gray-900" data-testid="text-savings-balance">{formatCurrency(savings.balance)}</p>
-                    <ChevronRight className="w-5 h-5 text-gray-300" />
+                  <div className="flex items-center gap-3 flex-shrink-0">
+                    <p className="text-[28px] font-bold text-[#1a1a2e] tabular-nums" data-testid="text-savings-balance">{formatCurrency(savings.balance)}</p>
+                    <ChevronRight className="w-5 h-5 text-gray-300 group-hover:text-[#c8102e] transition-colors" />
                   </div>
                 </div>
               </div>
