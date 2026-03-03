@@ -131,7 +131,7 @@ export default function AccountHistory() {
 
       {/* Content */}
       <div className="max-w-[1400px] mx-auto px-6 py-6">
-        <div className="bg-white rounded-md shadow-sm border border-gray-200" data-testid="section-transaction-history">
+        {account.type !== "credit" && <div className="bg-white rounded-md shadow-sm border border-gray-200" data-testid="section-transaction-history">
           <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between gap-4">
             <h2 className="text-sm font-bold text-gray-800 uppercase tracking-wider">Transaction History</h2>
             <div className="flex items-center gap-3">
@@ -236,7 +236,7 @@ export default function AccountHistory() {
               </div>
             </div>
           )}
-        </div>
+        </div>}
       </div>
     </div>
   );
