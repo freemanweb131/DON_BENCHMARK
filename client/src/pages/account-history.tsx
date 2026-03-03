@@ -10,8 +10,6 @@ import {
   ArrowUpRight,
   ArrowDownLeft,
   Search,
-  Download,
-  Filter,
   Calendar,
   ChevronRight,
   ChevronLeft,
@@ -215,11 +213,6 @@ export default function AccountHistory() {
                   Debits
                 </button>
               </div>
-              {/* Actions */}
-              <button className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-600 border border-gray-300 rounded bg-white" data-testid="button-download">
-                <Download className="w-3.5 h-3.5" />
-                Export
-              </button>
               <button className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-600 border border-gray-300 rounded bg-white" data-testid="button-print">
                 <Printer className="w-3.5 h-3.5" />
                 Print
