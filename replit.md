@@ -1,7 +1,7 @@
 # Benchmark Bank Website Replica
 
 ## Overview
-A replica of the Benchmark Bank online banking website with a login page and dashboard.
+A replica of the Benchmark Bank online banking website with login, dashboard, and profile pages.
 
 ## Architecture
 - **Frontend**: React with TypeScript, Tailwind CSS, Wouter routing
@@ -11,15 +11,21 @@ A replica of the Benchmark Bank online banking website with a login page and das
 ## Pages
 - `/` - Login page with hero banner and online banking login form
 - `/dashboard` - Account dashboard with balances, cards, transactions, quick actions
+- `/profile` - My Profile portal with personal info, security, notifications, linked accounts
 
 ## Structure
 - `client/src/pages/home.tsx` - Login landing page
 - `client/src/pages/dashboard.tsx` - Dashboard page after login
-- `client/src/App.tsx` - App router with routes for / and /dashboard
+- `client/src/pages/profile.tsx` - Profile management page with 4 tabs
+- `client/src/App.tsx` - App router
 
 ## Design
 - Brand red: `#c8102e`
-- Dark hover: `#a50d24`
 - Font: Playfair Display for headings/logo, Open Sans for body
-- Dashboard accounts: Checking ($51,209), Business Checking ($12,309,060), Savings ($1,642,735), Credit Score (780)
-- Card holder: Justin Theobald
+- Profile user: Justin Theobald, Customer ID BMK-2018-04582
+
+## Navigation Flow
+- Login (/) -> Sign In -> Dashboard (/dashboard)
+- Dashboard -> My Profile -> Profile (/profile)
+- Profile -> Back to Dashboard -> Dashboard
+- Any page -> Log Out -> Login (/)

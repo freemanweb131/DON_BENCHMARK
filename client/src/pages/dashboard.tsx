@@ -48,7 +48,7 @@ export default function Dashboard() {
             </a>
           </div>
           <div className="flex items-center gap-4">
-            <a href="#" className="flex items-center gap-1.5 text-white/80 text-sm transition-colors" data-testid="link-my-profile">
+            <a href="#" onClick={(e) => { e.preventDefault(); setLocation("/profile"); }} className="flex items-center gap-1.5 text-white/80 text-sm transition-colors" data-testid="link-my-profile">
               <User className="w-4 h-4" />
               My profile
             </a>
