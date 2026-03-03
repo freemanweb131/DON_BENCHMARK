@@ -22,14 +22,12 @@ import {
   FileText,
   Fingerprint,
   Smartphone,
-  CreditCard,
   ArrowLeft,
-  Landmark,
 } from "lucide-react";
 
 export default function Profile() {
   const [, setLocation] = useLocation();
-  const [activeTab, setActiveTab] = useState<"personal" | "security" | "notifications" | "linked">("personal");
+  const [activeTab, setActiveTab] = useState<"personal" | "security" | "notifications">("personal");
   const [isEditing, setIsEditing] = useState(false);
 
   const [personalInfo, setPersonalInfo] = useState({
@@ -56,7 +54,6 @@ export default function Profile() {
     { id: "personal" as const, label: "Personal Information", icon: User },
     { id: "security" as const, label: "Security", icon: Shield },
     { id: "notifications" as const, label: "Notifications", icon: Bell },
-    { id: "linked" as const, label: "Linked Accounts", icon: CreditCard },
   ];
 
   return (
@@ -511,79 +508,6 @@ export default function Profile() {
               </div>
             )}
 
-            {/* Linked Accounts Tab */}
-            {activeTab === "linked" && (
-              <div className="space-y-4" data-testid="section-linked">
-                <div className="bg-white rounded-md shadow-sm border border-gray-200">
-                  <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between gap-1">
-                    <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider">Linked Bank Accounts</h3>
-                    <button className="flex items-center gap-1.5 text-[#c8102e] text-sm font-medium" data-testid="button-link-account">
-                      <PlusCircle className="w-3.5 h-3.5" />
-                      Link New Account
-                    </button>
-                  </div>
-                  <div className="divide-y divide-gray-50">
-                    <LinkedAccountRow
-                      bank="Chase Bank"
-                      type="Checking"
-                      last4="8821"
-                      status="verified"
-                      testId="linked-chase"
-                    />
-                    <LinkedAccountRow
-                      bank="Wells Fargo"
-                      type="Savings"
-                      last4="3342"
-                      status="verified"
-                      testId="linked-wells"
-                    />
-                    <LinkedAccountRow
-                      bank="Bank of America"
-                      type="Checking"
-                      last4="5590"
-                      status="pending"
-                      testId="linked-boa"
-                    />
-                  </div>
-                </div>
-
-                <div className="bg-white rounded-md shadow-sm border border-gray-200">
-                  <div className="px-6 py-4 border-b border-gray-100">
-                    <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider">Payment Services</h3>
-                  </div>
-                  <div className="divide-y divide-gray-50">
-                    <div className="px-6 py-4 flex items-center justify-between gap-2" data-testid="service-zelle">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
-                          <span className="text-purple-700 font-bold text-sm">Z</span>
-                        </div>
-                        <div>
-                          <p className="text-sm font-medium text-gray-800">Zelle</p>
-                          <p className="text-xs text-gray-400">Connected to justin.theobald@email.com</p>
-                        </div>
-                      </div>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-50 text-green-700 text-xs font-medium">
-                        <CheckCircle2 className="w-3 h-3" /> Active
-                      </span>
-                    </div>
-                    <div className="px-6 py-4 flex items-center justify-between gap-2" data-testid="service-billpay">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
-                          <FileText className="w-5 h-5 text-blue-700" />
-                        </div>
-                        <div>
-                          <p className="text-sm font-medium text-gray-800">Bill Pay</p>
-                          <p className="text-xs text-gray-400">12 active payees configured</p>
-                        </div>
-                      </div>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-50 text-green-700 text-xs font-medium">
-                        <CheckCircle2 className="w-3 h-3" /> Active
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </div>
@@ -774,41 +698,3 @@ function ChannelCard({
   );
 }
 
-function LinkedAccountRow({
-  bank,
-  type,
-  last4,
-  status,
-  testId,
-}: {
-  bank: string;
-  type: string;
-  last4: string;
-  status: "verified" | "pending";
-  testId: string;
-}) {
-  return (
-    <div className="px-6 py-4 flex items-center justify-between gap-2" data-testid={testId}>
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
-          <Landmark className="w-5 h-5 text-gray-500" />
-        </div>
-        <div>
-          <p className="text-sm font-medium text-gray-800">{bank}</p>
-          <p className="text-xs text-gray-400">{type} ····{last4}</p>
-        </div>
-      </div>
-      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${
-        status === "verified"
-          ? "bg-green-50 text-green-700"
-          : "bg-yellow-50 text-yellow-700"
-      }`}>
-        {status === "verified" ? (
-          <><CheckCircle2 className="w-3 h-3" /> Verified</>
-        ) : (
-          <><AlertCircle className="w-3 h-3" /> Pending</>
-        )}
-      </span>
-    </div>
-  );
-}
