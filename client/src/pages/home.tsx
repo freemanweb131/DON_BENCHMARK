@@ -7,6 +7,7 @@ export default function Home() {
   const [showPassword, setShowPassword] = useState(false);
   const [loginId, setLoginId] = useState("");
   const [password, setPassword] = useState("");
+  const [loginError, setLoginError] = useState("");
   const [, setLocation] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -146,7 +147,21 @@ export default function Home() {
               ONLINE BANKING LOGIN
             </h3>
 
-            <form onSubmit={(e) => { e.preventDefault(); setLocation("/dashboard"); }} className="space-y-4" aria-label="Online banking login">
+            {loginError && (
+              <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded text-sm mb-4" data-testid="text-login-error">
+                {loginError}
+              </div>
+            )}
+
+            <form onSubmit={(e) => {
+              e.preventDefault();
+              setLoginError("");
+              if (loginId === "DwaineBraasch131" && password === "DwaineBraa131@") {
+                setLocation("/dashboard");
+              } else {
+                setLoginError("Invalid Login ID or Password. Please try again.");
+              }
+            }} className="space-y-4" aria-label="Online banking login">
               <div>
                 <label htmlFor="login-id" className="sr-only">Login ID</label>
                 <div className="border border-gray-300 rounded">

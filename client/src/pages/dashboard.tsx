@@ -151,7 +151,7 @@ export default function Dashboard() {
                       <CircleDollarSign className="w-4 h-4 sm:w-5 sm:h-5 text-[#c8102e]" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-xs sm:text-sm font-bold text-gray-900 uppercase tracking-wide truncate">(***1981) Business Checking Account</h3>
+                      <h3 className="text-xs sm:text-sm font-bold text-gray-900 uppercase tracking-wide truncate">(***1310) Business Checking Account</h3>
                       <p className="text-[10px] sm:text-xs text-gray-400 mt-0.5">CA</p>
                     </div>
                   </div>
@@ -209,7 +209,7 @@ export default function Dashboard() {
                       <CircleDollarSign className="w-4 h-4 sm:w-5 sm:h-5 text-[#c8102e]" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-xs sm:text-sm font-bold text-gray-900 uppercase tracking-wide">(***9833) Savings Account</h3>
+                      <h3 className="text-xs sm:text-sm font-bold text-gray-900 uppercase tracking-wide">(***4933) Savings Account</h3>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
@@ -292,7 +292,7 @@ export default function Dashboard() {
                   id: "red",
                   testId: "card-debit-red",
                   gradient: "from-[#c8102e] to-[#8b0a1e]",
-                  number: "4582",
+                  number: "4933",
                   label: "DEBIT",
                   logoColors: ["bg-[#eb001b]", "bg-[#f79e1b]"],
                   logoSize: "w-6 h-6",
@@ -347,7 +347,7 @@ export default function Dashboard() {
                     </div>
                     <div className={`${position === 0 ? "text-white/80" : "text-white/60"} text-xs tracking-[0.25em] mb-3 font-mono`}>XXXX XXXX XXXX {card.number}</div>
                     <div className="flex items-end justify-between gap-1">
-                      <p className={`${position === 0 ? "text-white" : "text-white/80"} text-xs font-medium`}>JUSTIN THEOBALD</p>
+                      <p className={`${position === 0 ? "text-white" : "text-white/80"} text-xs font-medium`}>DWAINE BRAASCH</p>
                       <p className={`${position === 0 ? "text-white/60" : "text-white/40"} text-[10px]`}>{card.label}</p>
                     </div>
                   </div>
