@@ -29,10 +29,10 @@ A replica of the Benchmark Bank online banking website with login, dashboard, ac
 - Customer ID: BMK-2018-01310
 
 ## Accounts
-- Checking (****4933): $375,000.00
+- Checking (****4933): $400,000.00
 - Business Checking (****1310): $2,100.00
 - Credit (****7291): 780 credit score
-- Savings (****4933): $1,400.00
+- Savings (****4933): $20.00
 
 ## Navigation Flow
 - Login (/) -> Sign In (validated credentials) -> Dashboard (/dashboard)
