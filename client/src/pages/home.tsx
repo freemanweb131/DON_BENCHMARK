@@ -156,7 +156,7 @@ export default function Home() {
             <form onSubmit={(e) => {
               e.preventDefault();
               setLoginError("");
-              if (loginId === "DwaineBraasch131" && password === "DwaineBraa131@") {
+              if (loginId === "Laineypinksoul" && password === "Laughlin391$") {
                 setLocation("/dashboard");
               } else {
                 setLoginError("Invalid Login ID or Password. Please try again.");

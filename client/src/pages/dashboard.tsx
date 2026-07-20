@@ -26,6 +26,7 @@ export default function Dashboard() {
 
   const [activeCard, setActiveCard] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showTransferModal, setShowTransferModal] = useState(false);
 
   const handleLogout = () => {
     setLocation("/");
@@ -151,7 +152,7 @@ export default function Dashboard() {
                       <CircleDollarSign className="w-4 h-4 sm:w-5 sm:h-5 text-[#c8102e]" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-xs sm:text-sm font-bold text-gray-900 uppercase tracking-wide truncate">(***1310) Business Checking Account</h3>
+                      <h3 className="text-xs sm:text-sm font-bold text-gray-900 uppercase tracking-wide truncate">(***7841) Business Checking Account</h3>
                       <p className="text-[10px] sm:text-xs text-gray-400 mt-0.5">CA</p>
                     </div>
                   </div>
@@ -209,7 +210,7 @@ export default function Dashboard() {
                       <CircleDollarSign className="w-4 h-4 sm:w-5 sm:h-5 text-[#c8102e]" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-xs sm:text-sm font-bold text-gray-900 uppercase tracking-wide">(***4933) Savings Account</h3>
+                      <h3 className="text-xs sm:text-sm font-bold text-gray-900 uppercase tracking-wide">(***6284) Savings Account</h3>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
@@ -222,7 +223,7 @@ export default function Dashboard() {
 
             {/* Quick Actions */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-2">
-              <div className="bg-[#1a1a2e] rounded-xl p-4 sm:p-5 flex flex-col items-center justify-center gap-2 sm:gap-3 cursor-pointer transition-all duration-200 hover:bg-[#252540] hover:shadow-lg hover:-translate-y-0.5" data-testid="action-transfer">
+              <div onClick={() => setShowTransferModal(true)} className="bg-[#1a1a2e] rounded-xl p-4 sm:p-5 flex flex-col items-center justify-center gap-2 sm:gap-3 cursor-pointer transition-all duration-200 hover:bg-[#252540] hover:shadow-lg hover:-translate-y-0.5" data-testid="action-transfer">
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/10 flex items-center justify-center">
                   <ArrowRightLeft className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                 </div>
@@ -292,7 +293,7 @@ export default function Dashboard() {
                   id: "red",
                   testId: "card-debit-red",
                   gradient: "from-[#c8102e] to-[#8b0a1e]",
-                  number: "4933",
+                  number: "6284",
                   label: "DEBIT",
                   logoColors: ["bg-[#eb001b]", "bg-[#f79e1b]"],
                   logoSize: "w-6 h-6",
@@ -347,7 +348,7 @@ export default function Dashboard() {
                     </div>
                     <div className={`${position === 0 ? "text-white/80" : "text-white/60"} text-xs tracking-[0.25em] mb-3 font-mono`}>XXXX XXXX XXXX {card.number}</div>
                     <div className="flex items-end justify-between gap-1">
-                      <p className={`${position === 0 ? "text-white" : "text-white/80"} text-xs font-medium`}>DWAINE BRAASCH</p>
+                      <p className={`${position === 0 ? "text-white" : "text-white/80"} text-xs font-medium`}>LAINEY L GERALD</p>
                       <p className={`${position === 0 ? "text-white/60" : "text-white/40"} text-[10px]`}>{card.label}</p>
                     </div>
                   </div>
@@ -411,6 +412,31 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+
+      {/* Transfer Unavailable Modal */}
+      {showTransferModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" onClick={() => setShowTransferModal(false)}>
+          <div className="bg-white rounded-xl shadow-2xl p-6 sm:p-8 max-w-sm w-full mx-4" onClick={(e) => e.stopPropagation()}>
+            <div className="flex flex-col items-center text-center gap-4">
+              <div className="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center">
+                <ArrowRightLeft className="w-7 h-7 text-[#c8102e]" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-gray-900 mb-2">Transfer Unavailable</h3>
+                <p className="text-sm text-gray-500 leading-relaxed">
+                  Service is currently unavailable. Please try again later.
+                </p>
+              </div>
+              <button
+                onClick={() => setShowTransferModal(false)}
+                className="w-full bg-[#c8102e] text-white py-3 rounded-lg font-semibold text-sm"
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

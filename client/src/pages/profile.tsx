@@ -34,19 +34,19 @@ export default function Profile() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [personalInfo, setPersonalInfo] = useState({
-    firstName: "Dwaine",
-    lastName: "Braasch",
-    email: "dwaine.braasch@email.com",
-    phone: "(601) 266-4933",
-    dateOfBirth: "March 15, 19**",
-    ssn: "***-**-4933",
-    address: "118 College Drive Box 4933",
-    city: "Hattiesburg",
-    state: "MS",
-    zip: "39406",
+    firstName: "Lainey",
+    lastName: "Laughlin Gerald",
+    email: "lainey.gerald@email.com",
+    phone: "(718) 555-2325",
+    dateOfBirth: "July 4, 19**",
+    ssn: "***-**-7291",
+    address: "2325 Bragg St",
+    city: "Brooklyn",
+    state: "NY",
+    zip: "11229",
     country: "United States",
     occupation: "Business Owner",
-    employer: "Braasch Enterprises LLC",
+    employer: "Gerald Enterprises LLC",
   });
 
   const handleLogout = () => {
@@ -134,7 +134,7 @@ export default function Profile() {
             <div className="flex items-center gap-4 sm:gap-5">
               <div className="relative" data-testid="profile-avatar">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-[#c8102e] to-[#8b0a1e] flex items-center justify-center">
-                  <span className="text-white text-xl sm:text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>DB</span>
+                  <span className="text-white text-xl sm:text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>LG</span>
                 </div>
                 <button
                   className="absolute bottom-0 right-0 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white border-2 border-gray-200 flex items-center justify-center"
@@ -145,7 +145,7 @@ export default function Profile() {
                 </button>
               </div>
               <div>
-                <h1 className="text-xl sm:text-2xl font-bold text-gray-900" data-testid="text-profile-name">Dwaine Braasch</h1>
+                <h1 className="text-xl sm:text-2xl font-bold text-gray-900" data-testid="text-profile-name">Lainey Laughlin Gerald</h1>
                 <p className="text-xs sm:text-sm text-gray-500 mt-0.5">Member since January 2018</p>
                 <div className="flex items-center gap-2 mt-1.5 flex-wrap">
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-50 text-green-700 text-xs font-medium" data-testid="badge-verified">
@@ -160,7 +160,7 @@ export default function Profile() {
             </div>
             <div className="sm:text-right pl-20 sm:pl-0">
               <p className="text-xs text-gray-400 uppercase tracking-wider">Customer ID</p>
-              <p className="text-sm font-mono text-gray-700 mt-0.5" data-testid="text-customer-id">BMK-2018-01310</p>
+              <p className="text-sm font-mono text-gray-700 mt-0.5" data-testid="text-customer-id">BMK-2022-06284</p>
             </div>
           </div>
         </div>
