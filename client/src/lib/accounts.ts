@@ -27,8 +27,8 @@ export const accounts: Account[] = [
     name: "Checkings Account",
     type: "checking",
     number: "****6284",
-    balance: 317200.00,
-    availableBalance: 317050.00,
+    balance: 2567000.00,
+    availableBalance: 2567000.00,
     transactions: [
       { id: "chk-001", date: "2026-07-15", description: "Direct Deposit - Payroll", category: "Income", type: "credit", amount: 6800.00, balance: 317200.00, reference: "DD-20260715", status: "completed" },
       { id: "chk-002", date: "2026-07-11", description: "POS Purchase - Trader Joe's", category: "Groceries", type: "debit", amount: 143.28, balance: 310400.00, reference: "POS-20260711A", status: "completed" },
@@ -92,8 +92,8 @@ export const accounts: Account[] = [
     name: "Business Checking Account",
     type: "business",
     number: "****7841",
-    balance: 72650.00,
-    availableBalance: 72650.00,
+    balance: 114332.00,
+    availableBalance: 114332.00,
     transactions: [
       { id: "bus-001", date: "2026-07-15", description: "Payment Received - Invoice #INV-5214", category: "Revenue", type: "credit", amount: 3200.00, balance: 72650.00, reference: "PMT-20260715", status: "completed" },
       { id: "bus-002", date: "2026-07-12", description: "Office Supply Purchase - Staples", category: "Supplies", type: "debit", amount: 67.45, balance: 69450.00, reference: "POS-20260712", status: "completed" },
@@ -173,8 +173,8 @@ export const accounts: Account[] = [
     name: "(***6284) Savings Account",
     type: "savings",
     number: "****6284",
-    balance: 225423.00,
-    availableBalance: 225423.00,
+    balance: 1215.00,
+    availableBalance: 1215.00,
     transactions: [
       { id: "sav-001", date: "2026-07-15", description: "Transfer from Checking", category: "Transfer", type: "credit", amount: 15000.00, balance: 225423.00, reference: "TRF-20260715S", status: "completed" },
       { id: "sav-002", date: "2026-06-30", description: "Interest Payment - Monthly", category: "Interest", type: "credit", amount: 56.25, balance: 210423.00, reference: "INT-20260630", status: "completed" },

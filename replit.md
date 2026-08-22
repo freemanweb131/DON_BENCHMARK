@@ -27,16 +27,16 @@ A replica of the Benchmark Bank online banking website with login, dashboard, ac
 - `client/src/App.tsx` - App router
 
 ## Account Owner
-- Name: Dwaine Braasch
-- Address: 118 College Drive Box 4933, Hattiesburg, MS 39406
+- Name: Wayne B Peacock
+- Address: 308 Prairie Ronde Street Apartment 1, Decatur, MI 49045
 - Login credentials: username/password validated on login page
 - Customer ID: BMK-2018-01310
 
 ## Accounts
-- Checking (****4933): $400,000.00
-- Business Checking (****1310): $2,100.00
+- Checking (****4933): $2,567,000.00
+- Business Checking (****1310): $114,332.00
 - Credit (****7291): 780 credit score
-- Savings (****4933): $20.00
+- Savings (****4933): $1,215.00
 
 ## Navigation Flow
 - Login (/) -> Sign In (validated credentials) -> Dashboard (/dashboard)
