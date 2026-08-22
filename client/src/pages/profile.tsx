@@ -210,7 +210,7 @@ export default function Profile() {
                 </div>
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-xs text-gray-500">Last Login</span>
-                  <span className="text-xs font-semibold text-gray-800">Feb 28, 2026</span>
+                  <span className="text-xs font-semibold text-gray-800">Aug 22, 2026</span>
                 </div>
               </div>
             </div>
@@ -305,7 +305,7 @@ export default function Profile() {
                     <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider">Login Activity</h3>
                   </div>
                   <div className="divide-y divide-gray-50">
-                    <ActivityRow date="Feb 28, 2026 9:19 PM" device="Chrome on Windows" ip="210.70.58.xxx" location="Decatur, MI" status="success" testId="activity-1" />
+                    <ActivityRow date="Aug 22, 2026 9:19 PM" device="Chrome on Windows" ip="210.70.58.xxx" location="Decatur, MI" status="success" testId="activity-1" />
                     <ActivityRow date="Feb 27, 2026 3:42 PM" device="Mobile App (iOS)" ip="210.70.58.xxx" location="Decatur, MI" status="success" testId="activity-2" />
                     <ActivityRow date="Feb 25, 2026 11:08 AM" device="Chrome on Windows" ip="210.70.58.xxx" location="Decatur, MI" status="success" testId="activity-3" />
                     <ActivityRow date="Feb 20, 2026 7:55 PM" device="Unknown Browser" ip="185.42.91.xxx" location="Unknown" status="blocked" testId="activity-4" />

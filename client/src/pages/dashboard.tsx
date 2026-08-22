@@ -124,7 +124,7 @@ export default function Dashboard() {
                     </div>
                     <div className="min-w-0">
                       <h3 className="text-xs sm:text-sm font-bold text-gray-900 uppercase tracking-wide">Checkings Account</h3>
-                      <p className="text-[10px] sm:text-xs text-gray-400 mt-0.5 hidden sm:block">Last login: November 2, 2021, 9:19 pm</p>
+                      <p className="text-[10px] sm:text-xs text-gray-400 mt-0.5 hidden sm:block">Last login: August 22, 2026, 9:19 pm</p>
                       <p className="text-[10px] sm:text-xs text-gray-400 hidden sm:block">IP: 210.70.58</p>
                     </div>
                   </div>
