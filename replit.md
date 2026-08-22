@@ -3,6 +3,10 @@
 ## Overview
 A replica of the Benchmark Bank online banking website with login, dashboard, account history, and profile pages.
 
+## Run on Replit
+- Start the existing **Start application** workflow, or run `npm run dev`.
+- The app listens on port 5000 and opens in the Replit preview.
+
 ## Architecture
 - **Frontend**: React with TypeScript, Tailwind CSS, Wouter routing
 - **Backend**: Express.js (minimal, serves static frontend)
